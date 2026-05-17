@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a3a2e"/>
+      <stop offset="100%" stop-color="#0d2018"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3ecf8e"/>
+      <stop offset="100%" stop-color="#2eaf7d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background with rounded corners (Play Store icon shape) -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+
+  <!-- Subtle inner glow ring -->
+  <rect width="512" height="512" rx="108" fill="none" stroke="#2eaf7d" stroke-width="1.5" opacity="0.15"/>
+
+  <!-- NV Monogram -->
+  <!-- N: left vertical, diagonal, right vertical -->
+  <g fill="url(#mark)">
+    <!-- N left stem -->
+    <rect x="112" y="152" width="44" height="208" rx="10"/>
+    <!-- N diagonal bar -->
+    <polygon points="112,152 156,152 344,328 344,360 300,360 112,184"/>
+    <!-- N right stem -->
+    <rect x="300" y="152" width="44" height="208" rx="10"/>
+  </g>
+
+  <!-- V: two angled strokes meeting at point -->
+  <!-- Offset V slightly right and overlay so NV reads as one mark -->
+  <!-- Left arm of V -->
+  <polygon points="220,310 264,420 290,420 246,310" fill="#fff" opacity="0.92" rx="6"/>
+  <!-- Right arm of V -->
+  <polygon points="308,310 264,420 290,420 334,310" fill="#fff" opacity="0.92"/>
+
+  <!-- Accent dot — nutrient spark -->
+  <circle cx="384" cy="164" r="20" fill="#2eaf7d" opacity="0.7"/>
+  <circle cx="384" cy="164" r="10" fill="#3ecf8e"/>
+</svg>
