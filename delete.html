@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete My Account — NutriVanta</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #2eaf7d;
+      --green-dark: #1a7a56;
+      --bg:         #0d1f1a;
+      --surface:    #132219;
+      --border:     #1e3329;
+      --text:       #e8f5f0;
+      --muted:      #7aaa94;
+      --rose:       #eb7e8d;
+      --radius:     14px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+    }
+    .logo-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .logo-name span { color: var(--green); }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      max-width: 600px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ── Info box ── */
+    .info-box {
+      background: #1a1010;
+      border: 1px solid #3a1f1f;
+      border-left: 3px solid var(--rose);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+    .info-box p {
+      font-size: 14px;
+      color: #e8c0c0;
+      margin: 0;
+    }
+    .info-box ul {
+      margin: 10px 0 0 18px;
+    }
+    .info-box li {
+      font-size: 14px;
+      color: #e8c0c0;
+      margin-bottom: 4px;
+    }
+
+    /* ── In-app note ── */
+    .in-app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 36px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .in-app-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .in-app-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .in-app-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .in-app-card code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 12px;
+      color: var(--green);
+    }
+
+    /* ── Form ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .form-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-card .form-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 20px;
+      outline: none;
+      transition: border-color 0.15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green);
+    }
+    input::placeholder,
+    textarea::placeholder { color: var(--muted); }
+    textarea { min-height: 100px; resize: vertical; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237aaa94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--rose);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+      margin-top: 4px;
+    }
+    .submit-btn:hover { opacity: 0.88; }
+    .submit-btn:active { opacity: 0.75; }
+
+    /* ── Success state ── */
+    .success {
+      display: none;
+      background: #0f2a20;
+      border: 1px solid var(--green);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .success-icon { font-size: 36px; margin-bottom: 12px; }
+    .success h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .success p { font-size: 14px; color: var(--muted); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    footer a { color: var(--green); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="38" rx="10" fill="#1a3a31"/>
+        <text x="19" y="26" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
+              font-size="16" font-weight="800" fill="#2eaf7d" letter-spacing="-1">NV</text>
+      </svg>
+      <span class="logo-name">Nutri<span>Vanta</span></span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <p class="eyebrow">Account deletion</p>
+  <h1>Delete my account</h1>
+  <p class="subtitle">Submit a request below and we will permanently delete your account and all associated data within 30 days.</p>
+
+  <div class="info-box">
+    <p><strong>What gets deleted:</strong></p>
+    <ul>
+      <li>Your profile, name, and login credentials</li>
+      <li>All health data — weight logs, meal records, water intake</li>
+      <li>Messages, check-ins, and reminders</li>
+      <li>Meal photos (also auto-deleted after 7 days regardless)</li>
+      <li>Diet charts and documents shared with you</li>
+    </ul>
+  </div>
+
+  <div class="in-app-card">
+    <div class="in-app-icon">📱</div>
+    <div>
+      <h3>Faster: delete directly in the app</h3>
+      <p>Go to <code>Profile → Account → Delete Account</code> for immediate deletion without waiting for email processing.</p>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <h2>Submit a deletion request</h2>
+    <p class="form-subtitle">Use the email address registered to your NutriVanta account.</p>
+
+    <form id="deleteForm" onsubmit="handleSubmit(event)">
+      <label for="email">Registered email address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="role">Account type</label>
+      <select id="role" name="role" required>
+        <option value="" disabled selected>Select account type</option>
+        <option value="patient">Patient</option>
+        <option value="dietician">Dietician</option>
+      </select>
+
+      <label for="reason">Reason for deletion (optional)</label>
+      <textarea id="reason" name="reason" placeholder="No longer using the service, privacy concerns, etc."></textarea>
+
+      <button type="submit" class="submit-btn">Request account deletion</button>
+    </form>
+
+    <div class="success" id="successMsg">
+      <div class="success-icon">✓</div>
+      <h3>Request received</h3>
+      <p>We will permanently delete your account and all associated data within <strong>30 days</strong>.<br/>
+      A confirmation will be sent to your email address.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><a href="index.html">← Privacy Policy</a> &nbsp;·&nbsp; © 2026 NutriVanta</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const email  = document.getElementById('email').value.trim();
+    const role   = document.getElementById('role').value;
+    const reason = document.getElementById('reason').value.trim();
+
+    const subject = encodeURIComponent('Account Deletion Request — NutriVanta');
+    const body    = encodeURIComponent(
+      'Account deletion request\n\n' +
+      'Email: ' + email + '\n' +
+      'Account type: ' + role + '\n' +
+      (reason ? 'Reason: ' + reason + '\n' : '') +
+      '\nPlease permanently delete my account and all associated data.'
+    );
+
+    window.location.href = 'mailto:privacy@nutrivanta.com?subject=' + subject + '&body=' + body;
+
+    document.getElementById('deleteForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
